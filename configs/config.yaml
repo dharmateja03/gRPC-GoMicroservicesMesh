@@ -1,0 +1,20 @@
+# Global configuration
+logging:
+  level: "info"
+  format: "json"
+
+metrics:
+  enabled: true
+  port: 9090
+
+tracing:
+  enabled: false  # Will be enabled in Month 2
+  jaeger_endpoint: "http://jaeger:14268/api/traces"
+
+services:
+  user:
+    port: 50051
+  order:
+    port: 50052
+  payment:
+    port: 50053

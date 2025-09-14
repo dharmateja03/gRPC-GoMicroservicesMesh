@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package payment;
+option go_package = "github.com/dharmateja03/gRPC-GoMicroservicesMesh/services/payment-service/proto";
+
+// Payment service definition
+service PaymentService {
+  rpc ProcessPayment(ProcessPaymentRequest) returns (ProcessPaymentResponse);
+  rpc GetPayment(GetPaymentRequest) returns (GetPaymentResponse);
+}
+
+// Payment model
+message Payment {
+  string id = 1;
+  string order_id = 2;
+  string user_id = 3;
+  double amount = 4;
+  string status = 5;
+  string method = 6;
+  string created_at = 7;
+}
+
+// Request/Response messages
+message ProcessPaymentRequest {
+  string order_id = 1;
+  string user_id = 2;
+  double amount = 3;
+  string method = 4;
+}
+
+message ProcessPaymentResponse {
+  Payment payment = 1;
+  bool success = 2;
+}
+
+message GetPaymentRequest {
+  string id = 1;
+}
+
+message GetPaymentResponse {
+  Payment payment = 1;
+}

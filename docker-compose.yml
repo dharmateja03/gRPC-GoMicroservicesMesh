@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  user-service:
+    build:
+      context: .
+      dockerfile: services/user-service/Dockerfile
+    ports:
+      - "50051:50051"
+    environment:
+      - SERVICE_PORT=50051
+      - SERVICE_NAME=user-service
+    networks:
+      - microservices-net
+
+  order-service:
+    build:
+      context: .
+      dockerfile: services/order-service/Dockerfile
+    ports:
+      - "50052:50052"
+    environment:
+      - SERVICE_PORT=50052
+      - SERVICE_NAME=order-service
+      - USER_SERVICE_ADDR=user-service:50051
+      - PAYMENT_SERVICE_ADDR=payment-service:50053
+    depends_on:
+      - user-service
+      - payment-service
+    networks:
+      - microservices-net
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: services/payment-service/Dockerfile
+    ports:
+      - "50053:50053"
+    environment:
+      - SERVICE_PORT=50053
+      - SERVICE_NAME=payment-service
+    networks:
+      - microservices-net
+
+networks:
+  microservices-net:
+    driver: bridge
